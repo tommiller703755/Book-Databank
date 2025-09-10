@@ -1,0 +1,51 @@
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: lightgray;
+}
+
+table, td, th {
+    border: 1px solid black;
+}
+
+tr:nth-child(even) {
+    background-color: white;
+}
+
+.delete-button {
+    background-color: darkred;
+}
+
+.read-button {
+    background-color: darkblue;
+}
+
+td {
+    text-align: center;
+}
+
+button {
+    padding: 10px;
+    border-radius: 8px;
+    background-color: olive;
+    color: white;
+    font-size: 20px;
+    margin: 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.input-row {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+dialogue {
+    background-color: white;
+}

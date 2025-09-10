@@ -23,26 +23,59 @@ Book.prototype.info = function() {
     }
 }
 
+Book.prototype.read = function() {
+    this.read = !this.read;
+}
+
 // Library functions
 function AddBookToLibrary(Book) {
     myLibrary.push(Book);
+    var table = document.getElementById("book-table");
     var tableData = document.createElement("tr");
+}
 
-    // Create all the table data elements
-    var nameData = document.createElement("td");
-    nameData.appendChild(document.createTextNode(Book.name));
+function updateDisplay() {
+    for (let i = 0; i < myLibrary.length; i++) {
+        // Create all the table data elements
+        let Book = myLibrary[i];
 
-    var authorData = document.createElement("td");
-    authorData.appendChild(document.createTextNode(Book.author));
+        var nameData = document.createElement("td");
+        nameData.appendChild(document.createTextNode(Book.name));
 
-    var lengthData = document.createElement("td");
-    lengthData.appendChild(document.createTextNode(Book.length));
+        var authorData = document.createElement("td");
+        authorData.appendChild(document.createTextNode(Book.author));
 
-    var readData = document.createElement("td");
-    if (Book.read) {
-        readData.appendChild(document.createTextNode("Read"));
-    } else {
-        readData.appendChild(document.createTextNode("Not read."));
+        var lengthData = document.createElement("td");
+        lengthData.appendChild(document.createTextNode(Book.length));
+
+        var readData = document.createElement("td");
+        if (Book.read) {
+            readData.appendChild(document.createTextNode("Read"));
+        } else {
+            readData.appendChild(document.createTextNode("Not read"));
+        }
+
+        // Create the delete and read buttons
+        var deleteContainer = document.createElement("td")
+        var deleteButton = document.createElement("button");
+        deleteContainer.appendChild(deleteButton);
+        deleteButton.classList.add("delete-button");
+
+        var readContainer = document.createElement("td");
+        var readButton = document.createElement("button");
+        readContainer.appendChild(readButton);
+        readButton.classList.add("read-button");
+
+        // Append all the data to the table row
+        tableData.appendChild(nameData);
+        tableData.appendChild(authorData);
+        tableData.appendChild(lengthData);
+        tableData.appendChild(readData);
+        tableData.appendChild(deleteContainer);
+        tableData.appendChild(readContainer);
+
+        // Append the new table row to the table
+        table.appendChild(tableData);
     }
 }
 
@@ -50,6 +83,50 @@ function PrintAllBookInfo() {
     for (var i = 0; i < myLibrary.length; i++) {
         myLibrary[i].info();
     }
+}
+
+// Event listener to add books when the book button is pressed
+const addButton = document.getElementById("book-button");
+const addForm = document.getElementById("book-form");
+addButton.addEventListener("click", () => {
+    addForm.showModal();
+});
+
+// Confirm an additional box
+const confirmButton = document.getElementById("confirm-button");
+confirmButton.addEventListener("click", (event) => {
+    event.preventDefault();
+
+    // Take all the user input and reset the fields
+    var nameInput = document.getElementById("name").value;
+    var authorInput = document.getElementById("author").value;
+    var lengthInput = document.getElementById("length").value;
+    var readInput = document.getElementById("read").checked;
+
+    // Create the new book
+    new Book(nameInput, authorInput, lengthInput, readInput);
+
+    // close the dialogue box
+    addForm.close();
+
+    document.getElementById("book-data-form").reset();
+
+    updateDisplay();
+});
+
+// Delete a book based on the delete button
+function DeleteBook(Book) {
+    let BookIndex = myLibrary.indexOf(Book);
+    if (BookIndex !== -1) {
+        myLibrary.splice(BookIndex, 1);
+    }
+}
+
+// Link the delete book event to the delete button
+
+// Toggle the read state of a book
+function ReadBook(Book) {
+    Book.read();
 }
 
 var book1 = new Book("The Hobbit", "Tolkein", 256, false);

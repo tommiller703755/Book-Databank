@@ -12,10 +12,30 @@
                 <th>Author</th>
                 <th>length</th>
                 <th>Read?</th>
+                <th>Delete?</th>
+                <th>Change read state</th>
             </tr>
-            
         </table>
+        <button id="book-button">Add Book</button>
 
-        <script href="./book.js"></script>
+        <dialog id="book-form">
+            <form id="book-data-form">
+                <label for="name">Name</label>
+                <input type="text" id="name">
+
+                <label for="author">Author</label>
+                <input type="text" id="author">
+            
+                <label for="length">Length</label>
+                <input type="number" id="length">
+
+                <label for="read">Read</label>
+                <input type="checkbox" id="read">
+                
+                <button id="confirm-button">Confirm</button>
+            </form>
+        </dialog>
+
+        <script src="./book.js"></script>
     </body>
 </html>
