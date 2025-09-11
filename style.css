@@ -16,14 +16,21 @@ tr:nth-child(even) {
 
 .delete-button {
     background-color: darkred;
+    margin: 0px;
 }
 
 .read-button {
     background-color: darkblue;
+    margin: 0px;
 }
 
 td {
     text-align: center;
+}
+
+#title {
+    font-weight: bold;
+    font-size: 60px;
 }
 
 button {
